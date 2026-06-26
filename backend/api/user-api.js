@@ -1,7 +1,7 @@
-import { getAllUsers, getUserById, createUser, updateUser, deleteUser, login } from "../services/usersService.js";
+import { getAllUsers, getUserById, createUser, updateUser, deleteUser, login } from '../services/userservices.js';
 
 export default function userAPI(app) {
-    app.get("/users", (req, res) => {
+    app.get('/users', (req, res) => {
         try {
             const users = getAllUsers();
             res.json(users);
@@ -10,7 +10,7 @@ export default function userAPI(app) {
         }
     });
 
-    app.get("/users/:id", (req, res) => {
+    app.get('/users/:id', (req, res) => {
         try {
             const user = getUserById(req.params.id);
             res.json(user);
@@ -19,7 +19,7 @@ export default function userAPI(app) {
         }
     });
 
-    app.post("/users", (req, res) => {
+    app.post('/users', (req, res) => {
         try {
             const user = createUser(req.body);
             res.json(user);
@@ -28,7 +28,7 @@ export default function userAPI(app) {
         }
     });
 
-    app.put("/users/:id", (req, res) => {
+    app.put('/users/:id', (req, res) => {
         try {
             const user = updateUser(req.params.id, req.body);
             res.json(user);
@@ -37,7 +37,7 @@ export default function userAPI(app) {
         }
     });
 
-    app.delete("/users/:id", (req, res) => {
+    app.delete('/users/:id', (req, res) => {
         try {
             const user = deleteUser(req.params.id);
             res.json(user);
@@ -46,7 +46,7 @@ export default function userAPI(app) {
         }
     });
 
-    app.post("/login", (req, res) => {
+    app.post('/login', (req, res) => {
         try {
             const user = login(req.body);
             res.json(user);

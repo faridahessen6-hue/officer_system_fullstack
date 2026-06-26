@@ -1,7 +1,7 @@
-import { getAllMessions, getMessionsById, createMessions, updateMessions, deleteMessions } from "../services/messionsservice.js";
+import { getAllMessions, getMessionById, createMession, updateMession, deleteMession } from '../services/messionservices.js';
 
 export default function messionsAPI(app) {
-    app.get("/messions", (req, res) => {
+    app.get('/messions', (req, res) => {
         try {
             const messions = getAllMessions();
             res.json(messions);
@@ -10,57 +10,55 @@ export default function messionsAPI(app) {
         }
     });
 
-    app.get("/messions/:id", (req, res) => {
+    app.get('/messions/:id', (req, res) => {
         try {
-            const messions = getMessionsById(req.params.id);
-            if (messions) {
-                res.json(messions);
+            const mession = getMessionById(req.params.id);
+            if (mession) {
+                res.json(mession);
             } else {
-                res.status(404).json({ error: "Messions not found" });
+                res.status(404).json({ error: 'Mession not found' });
             }
         } catch (error) {
             res.status(500).json({ error: error.message });
         }
     });
 
-    app.post("/messions"), (req, res) => {
+    app.post('/messions', (req, res) => {
         try {
-            const messions = createMessions(req.body);
-            if (messions) {
-                res.json(messions);
+            const mession = createMession(req.body);
+            if (mession) {
+                res.json(mession);
             } else {
-                res.status(400).json({ error: "Failed to create messions" });
-            }
-        } catch (error) {
-            res.status(500).json({ error: error.message });
-        }
-
-    app.put("/messions/:id", (req, res) => {
-        try {
-            const messions = updateMessions(req.params.id, req.body);
-            if (messions) {
-                res.json(messions);
-            } else {
-                res.status(400).json({ error: "Failed to update messions" });
+                res.status(400).json({ error: 'Failed to create mession' });
             }
         } catch (error) {
             res.status(500).json({ error: error.message });
         }
     });
 
-    app.delete("/messions/:id", (req, res) => {
+    app.put('/messions/:id', (req, res) => {
         try {
-            const messions = deleteMessions(req.params.id);
-            if (messions) {
-                res.json(messions);
+            const mession = updateMession(req.params.id, req.body);
+            if (mession) {
+                res.json(mession);
             } else {
-                res.status(400).json({ error: "Failed to delete messions" });
+                res.status(400).json({ error: 'Failed to update mession' });
             }
         } catch (error) {
             res.status(500).json({ error: error.message });
         }
     });
 
-   
-    }
+    app.delete('/messions/:id', (req, res) => {
+        try {
+            const mession = deleteMession(req.params.id);
+            if (mession) {
+                res.json(mession);
+            } else {
+                res.status(400).json({ error: 'Failed to delete mession' });
+            }
+        } catch (error) {
+            res.status(500).json({ error: error.message });
+        }
+    });
 }
