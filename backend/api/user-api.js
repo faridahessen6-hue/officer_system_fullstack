@@ -49,7 +49,11 @@ export default function userAPI(app) {
     app.post('/login', (req, res) => {
         try {
             const user = login(req.body);
-            res.json(user);
+            if (user) {
+                res.json(user);
+            } else {
+                res.status(401).json({ error: 'Invalid email or password' });
+            }
         } catch (error) {
             res.status(500).json({ error: error.message });
         }

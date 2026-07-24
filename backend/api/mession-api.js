@@ -3,7 +3,7 @@ import { getAllMessions, getMessionById, createMession, updateMession, deleteMes
 export default function messionsAPI(app) {
     app.get('/messions', (req, res) => {
         try {
-            const messions = getAllMessions();
+            const messions = getAllMessions(req.query.officerName);
             res.json(messions);
         } catch (error) {
             res.status(500).json({ error: error.message });

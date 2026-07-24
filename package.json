@@ -1,0 +1,9 @@
+{
+  "name": "officer-system",
+  "version": "1.0.0",
+  "description": "Officer System Workspace Root",
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend"
+  }
+}

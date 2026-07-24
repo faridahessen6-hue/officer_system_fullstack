@@ -1,3 +1,10 @@
+import { getMissionsByOfficerName } from '../../api/report-api.js';
+
+const userSession = localStorage.getItem('user');
+if (!userSession) {
+    window.location.href = '../sign/sign.html';
+}
+
 const title = document.createElement('h1');
 title.textContent = 'تقرير المأموريات';
 title.style.textAlign = 'center';
@@ -7,6 +14,8 @@ title.style.fontFamily = 'Cairo, sans-serif';
 title.style.marginBottom = '30px';
 
 const container = document.createElement('div');
+container.classList.add('report-container');
+
 container.style.width = '70%';
 container.style.maxWidth = '500px';
 container.style.margin = '50px auto';
@@ -82,7 +91,41 @@ resultText.style.fontFamily = 'Cairo, sans-serif';
 resultText.style.textAlign = 'center';
 resultText.style.margin = '10px 0';
 
+searchButton.addEventListener('click', async () => {
+    const officerName = input1.value.trim();
+    try {
+        const missions = await getMissionsByOfficerName(officerName);
+        resultContainer.style.display = 'block';
+        resultContainer.innerHTML = '';
+        resultContainer.appendChild(resultTitle);
 
+        if (missions.length === 0) {
+            resultText.textContent = 'لا توجد مأموريات لهذا الضابط';
+            resultContainer.appendChild(resultText);
+        } else {
+            missions.forEach(mission => {
+                const missionCard = document.createElement('div');
+                missionCard.style.padding = '10px';
+                missionCard.style.borderBottom = '1px solid #eee';
+                missionCard.style.marginBottom = '10px';
+                missionCard.style.backgroundColor = '#fafafa';
+                missionCard.style.borderRadius = '5px';
+                missionCard.innerHTML = `
+                    <h3 style="margin: 5px 0; color: #2c3e50;">${mission.title || 'بدون عنوان'}</h3>
+                    <p style="margin: 5px 0; color: #555;">${mission.description || 'لا يوجد وصف'}</p>
+                    <hr style="border: 0; border-top: 1px solid #ddd; margin: 10px 0;">
+                    <p style="margin: 5px 0;"><strong>الحالة:</strong> <span style="color: ${mission.status === 'Completed' || mission.status === 'مكتملة' ? 'green' : mission.status === 'In Progress' || mission.status === 'قيد التنفيذ' ? 'orange' : 'red'}; font-weight: bold;">${mission.status || 'Pending'}</span></p>
+                    <p style="margin: 5px 0;"><strong>المكان:</strong> ${mission.missionLocation}</p>
+                    <p style="margin: 5px 0;"><strong>التاريخ:</strong> ${mission.missionDate}</p>
+                    <p style="margin: 5px 0;"><strong>الوقت:</strong> ${mission.missionTime}</p>
+                `;
+                resultContainer.appendChild(missionCard);
+            });
+        }
+    } catch (err) {
+        alert('حدث خطأ أثناء البحث');
+    }
+});
 
 
 container.appendChild(title);
